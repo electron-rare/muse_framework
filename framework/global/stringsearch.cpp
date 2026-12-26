@@ -59,7 +59,7 @@ FuzzyMatcher& FuzzyMatcher::match(const std::u32string_view text, const std::u32
 
     for (std::size_t patternSuffixSize = 1; patternSuffixSize <= m_patternSize; ++patternSuffixSize) {
         // patternSuffixSize deletions to transform pattern suffix to empty text
-        m_suffixTable[index(patternSuffixSize, 0)] = SuffixMatch{ 0, patternSuffixSize };
+        m_suffixTable[index(patternSuffixSize, 0)] = SuffixMatch{ text.size(), patternSuffixSize };
 
         const std::size_t patternIdx = pattern.size() - patternSuffixSize;
         for (std::size_t textSuffixSize = 1; textSuffixSize <= m_textSize; ++textSuffixSize) {

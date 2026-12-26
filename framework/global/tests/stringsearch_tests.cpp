@@ -53,6 +53,17 @@ TEST(Global_StringSearchTests, testFuzzyMatcherEdgeCases)
     EXPECT_THAT(matcher(U"", U"needle"), ElementsAre(FuzzyMatch { 0, 0, 6 }));
 }
 
+TEST(Global_StringSearchTests, testFuzzyMatcherWithTrailingInsertion)
+{
+    FuzzyMatcher matcher;
+    EXPECT_THAT(matcher(U"reverse", U"reversee", 1), ElementsAre(FuzzyMatch { 0, 7, 1 }));
+    EXPECT_THAT(matcher(U"echo", U"echoo", 1), ElementsAre(FuzzyMatch { 0, 4, 1 }));
+    EXPECT_THAT(matcher(U"resample", U"resamplee", 1), ElementsAre(FuzzyMatch { 0, 8, 1 }));
+    EXPECT_THAT(matcher(U"add echo", U"echoo", 1), ElementsAre(FuzzyMatch { 4, 8, 1 }));
+    EXPECT_THAT(matcher(U"echo", U"echox", 1), ElementsAre(FuzzyMatch { 0, 4, 1 }));
+    EXPECT_THAT(matcher(U"resample", U"resampleee", 2), ElementsAre(FuzzyMatch { 0, 8, 2 }));
+}
+
 TEST(Global_StringSearchTests, testFuzzyMatcher)
 {
     FuzzyMatcher matcher;
